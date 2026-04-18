@@ -1,0 +1,515 @@
+/* @import url("https://font.googlepis.com/css2?family=poppins:wght@400;600&display=swap"); */
+
+*{
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+a{
+    text-decoration: none;
+    list-style: none;
+}
+
+ table td{
+    cursor: pointer;
+}
+/* pour le bouton de masque de la nav bar  */
+
+/* Thème sombre */
+.dark-theme {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.dark-theme .sidebar {
+    background-color: #1e1e1e;
+}
+
+.dark-theme .card-container {
+    background-color: #2c2c2c;
+}
+
+.dark-theme .table {
+    background-color: #333;
+    color: white;
+}
+
+
+/* Mode clair par défaut */
+body {
+    background-color: #ffffff;
+    color: #000000;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Mode sombre */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+
+.toggle i{
+cursor: pointer;
+font-size: 36px;
+}
+
+
+/* le bouton pour le theme */
+.theme-toggle{
+    display: block;
+    min-width: 50px;
+    height: 25px;
+    background-color: blueviolet;
+    cursor: pointer;
+    position: relative;
+    border-radius: 25px;
+}
+.theme-toggle::before{
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    bottom: 2px;
+    width: calc(25px - 4px);
+    background-color: wheat;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+#theme-toggle:checked+.theme-toggle::before{
+    left: calc(100% - (25px - 4px) - 2px);
+}
+
+/* pour le theme fin  */
+body{
+    display: flex;
+    overflow-x: auto;
+}
+li{
+    list-style:none;
+}
+
+.pop img{
+    width: 200px;
+    height: 60px;
+    border-radius: 30px;
+    padding-left: 0px 100px 12px ;
+}
+
+
+.pop span{
+    padding-left: 12px;
+}
+/* pour mettre la sidebar a gauche */
+/* .sidebar{
+    position: sticky;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 146px;
+    height: 100vh;
+    padding: 0 1.7rem;
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.5s linear;
+    background: rgb(113, 99, 186, 255);
+} */
+.sidebar{
+    position: sticky;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 19%;
+    height: 100vh;
+    padding: 0 1.7rem;
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.5s linear;
+    background: rgb(113, 99, 186, 255);
+}
+.sidebar.active {
+    width: 160px;
+  }
+
+
+/* fin */
+
+/* pour styliser la .sidebar */
+.logo{
+    height: 80px;
+    padding: 16px;
+}
+ 
+.menu{
+    height: 88%;
+    position: relative;
+    list-style: none;
+    padding: 0;
+}
+
+.menu li{
+    padding: 1rem;     /* pour espacer les <li> de la sidebar */
+margin: 8px 0;
+border-radius: 8px;
+transition: all 0.5s ease-in-out; /*pour la transition*/
+}
+
+.menu .active{
+ background-color:#e0e0e058;
+}
+.menu .active:hover{
+    background-color: #e0e0e058;
+}
+
+.menu .materiel{
+ background-color:#e0e0e058;
+}
+.menu .materiel:hover{
+    background-color: #e0e0e058;
+}
+
+.menu .active{
+    background-color:red;
+   }
+   .menu .active:hover{
+       background-color: red;
+   }
+   
+   .personne{
+       background-color: #e0e0e058;
+       border-left: 8px solid;
+       color: red;
+   }
+   .personne:hover{
+       background-color: #e0e0e058;
+       border-left: 10px solid;
+       color: red;
+   }
+   
+
+
+
+.menu li:hover{
+    background-color: #e0e0e058; /*pour donner le fond a dash et faire hover sur les li*/
+}
+
+.menu a{
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /*pour espacer les icone des mots*/
+}
+
+.menu a span{
+    overflow: hidden;
+}
+
+.menu a i{
+    font-size: 1.2rem;
+}
+
+.logout{
+position: relative;
+    bottom: 0;
+    left: 0px;
+    width: 100%;
+    /* margin: 123px; */
+} 
+
+/* pour le main */
+
+.main-content{              
+    position: relative;
+    background: #e0e0e0;
+    width: 90%;
+    padding: 1rem;
+    overflow: auto;
+
+}
+
+.main-content.active {
+    /* width: calc(90% - 80px); */
+    left: 800px;
+  }
+
+.header-wrapper img{
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.header-wrapper{
+    display: flex;
+    justify-content: space-between;  /*pour pousser le\a photo et le search a droit*/
+    align-items: center;   /*pour aligrer des deux coté*/
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 2rem;
+    margin-bottom: 1rem;
+}
+
+.header-title{
+    color: rgb(113, 99, 186, 255);
+}
+/* pour aligrer la photo et le search  */
+.user-info{
+    display: flex;
+    align-items: center;
+    gap: 1rem;             /*pour l'espace entre le search et l'image*/
+}
+
+.user-info #theme{
+    font-size: 28px;
+}
+
+/* pour le serch  */
+.search-box{
+    background: #e0e0e058;
+    border-radius: 15px;
+    color: rgb(113, 99, 186, 255);
+    display: flex;
+    align-items: center;
+    gap: 10px;       /*pour alonger le search*/
+    padding: 4px 12px;
+}
+
+.search-box input{
+    background: transparent;
+    padding: 10px;
+}
+/* pour l'icone search  */
+.search-box i{
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.5s ease-in-out;
+}
+/* pour l'icone search  */
+.search-box i:hover{
+    transform: scale(1.2);
+}
+/* fin pour le main  */
+
+
+
+           /* pour le bas apres la main  */
+
+.card-container{
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.card-wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.main-title{
+    color: rgb(113, 99, 186, 255);
+    padding-bottom: 10px;
+    font-size: 15px;
+}
+
+/* pour les cardre des statistique */
+.payement-card{
+    background: rgb(229, 223, 223);
+    border-radius: 10px;
+    padding: 1.2rem;
+    width: 240px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;  /*pour regler les direction dans les card*/
+    justify-content: space-between; /*pour gerer les span*/
+    transition: all 0.5s ease-in-out;
+}
+
+.payement-card:hover{
+    transform: translateY(-10px);  /*pour hover les cards*/
+}
+
+.card-hearder{
+    display: flex;
+    justify-content: space-between;  /*pour pousser l'icone a droit*/
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ammount{
+    display: flex;
+    flex-direction: column;
+}
+
+.title{
+    font-size: 12px;
+    font-weight: 200;
+}
+
+.amount-value{
+    font-size: 24px;
+    font-family: 'Courier New', Courier, monospace;  
+    font-weight: 600;  /*pour rendre les mots foncée*/
+}
+
+/* pour donner le style a l'icone des cards */
+ .bi-people{  /*personne card icone*/
+    color: #fff;
+    padding: 1rem;
+    height: 60px;
+    width: 60px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    /* background: red; */
+}
+
+
+.bi-diagram-3{ /*pour la fonction*/
+    color: #fff;
+    padding: 1rem;
+    height: 60px;
+    width: 60px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+} 
+
+#service{  /*pour la fonction*/
+    color: #fff;
+    padding: 1rem;
+    height: 60px;
+    width: 60px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+#materiel{  /*pour le materiel*/
+    color: #fff;
+    padding: 1rem;
+    height: 60px;
+    width: 60px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+/* pour changer la police des chiffres des cars  */
+.card-detail{
+    font-size: 18px;
+    color: #777777;
+    letter-spacing: 2px;  /*pour espacer les lettres d'un mot*/
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* pour la couleur des cards */
+
+.ligth-red{
+    background: rgb(251, 233, 233);
+}
+.ligth-purple{
+    background: rgb(254, 226, 254); 
+}
+.ligth-green{
+    background: rgb(235, 254, 235);
+}
+.ligth-blue{
+    background: rgb(236, 236, 254);
+}
+.dark-red{
+    background: red;
+}
+.dark-purple{
+    background: purple;
+}
+.dark-green{
+    background: green;
+}
+.dark-blue{
+    background: blue;
+}
+
+
+/* pour le tableau */
+
+ .table-data{  /*pour aligner les deux div (div du tableau et celle des pregresse bar*/
+    display: flex;
+    flex-wrap: wrap;
+    grid-gap: 24px;
+    margin-top: 24px;
+    width: 100%;
+    color: black;   /*pour la couleur des ecriture du tableau*/
+}
+
+.table-data >div{
+    border-radius: 20px;
+    background: white;
+    padding: 24px;
+    overflow-x: auto; /*pour rendre le tableau responcive */
+}
+
+.table-data .head{ /*pour les elements du tableau*/
+    display: flex;
+    align-items: center;
+    grid-gap: 16px;
+    margin-bottom: 24px;
+    
+}
+
+.table-data .head i{
+    cursor: pointer;
+    color: blueviolet;
+}
+
+
+.table-data .head h3{
+    margin-right: auto;  /*pour pousser les icones a droit du titre*/
+    font-size: 24px;
+    font-weight: 600;  /*pour rendre le h3 fonce*/
+    color: blueviolet;
+    font-family: 'Times New Roman', Times, serif;
+}
+.todo h3{
+    margin-right: auto;  /*pour pousser les icones a droit du titre*/
+}
+
+.table-data .order{ /*pour la responsibilite du tableau*/
+    flex-grow: 1;
+    flex-basis: 520px; /* pour la longeur du cadre des progresses bar*/
+}
+
+.table-data .order table{
+   width: 100%;        /*pour espacer les elelemnts du tableau entre */
+border-collapse: collapse;
+}
+
+.table-data .order table th{
+    padding-bottom: 1;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    color: blueviolet;
+    border-bottom: 1px solid #eee; /*pour faire resortir les traits sous les th */
+
+}
+
+
+
+.table-data .order table td img{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+
+
